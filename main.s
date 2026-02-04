@@ -88,8 +88,8 @@ DISP_8     EQU     0FEh
 DISP_9     EQU     0DEh
 
 ; Display control registers (change to TRISB/LATB for real circuit)
-TRIS_DISP  EQU     TRISA
-LAT_DISP   EQU     LATA
+TRIS_DISP  EQU     TRISB
+LAT_DISP   EQU     LATB
 
 ;------------------------------------------------------------------------------
 ; VARIABLES
