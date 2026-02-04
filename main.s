@@ -1,77 +1,219 @@
-; PIC18F4550 Configuration Bit Settings
-; Assembly source line config statements
+;==============================================================================
+; PIC18F4550 - 7-SEGMENT DISPLAY COUNTER
+;==============================================================================
+
+;------------------------------------------------------------------------------
+; CONFIGURATION BITS
+;------------------------------------------------------------------------------
 ; CONFIG1L
-  CONFIG  PLLDIV = 1            ; PLL Prescaler Selection bits (No prescale (4 MHz oscillator input drives PLL directly))
-  CONFIG  CPUDIV = OSC1_PLL2    ; System Clock Postscaler Selection bits ([Primary Oscillator Src: /1][96 MHz PLL Src: /2])
-  CONFIG  USBDIV = 1            ; USB Clock Selection bit (used in Full-Speed USB mode only; UCFG:FSEN = 1) (USB clock source comes directly from the primary oscillator block with no postscale)
+CONFIG  PLLDIV = 1            ; PLL Prescaler Selection bits (No prescale)
+CONFIG  CPUDIV = OSC1_PLL2    ; System Clock Postscaler Selection bits
+CONFIG  USBDIV = 1            ; USB Clock Selection bit
 
 ; CONFIG1H
-  CONFIG  FOSC = INTOSC_HS      ; Oscillator Selection bits (Internal oscillator, HS oscillator used by USB (INTHS))
-  CONFIG  FCMEN = OFF           ; Fail-Safe Clock Monitor Enable bit (Fail-Safe Clock Monitor disabled)
-  CONFIG  IESO = OFF            ; Internal/External Oscillator Switchover bit (Oscillator Switchover mode disabled)
+CONFIG  FOSC = INTOSC_HS      ; Oscillator Selection bits
+CONFIG  FCMEN = OFF           ; Fail-Safe Clock Monitor Enable bit
+CONFIG  IESO = OFF            ; Internal/External Oscillator Switchover bit
 
 ; CONFIG2L
-  CONFIG  PWRT = OFF            ; Power-up Timer Enable bit (PWRT disabled)
-  CONFIG  BOR = ON              ; Brown-out Reset Enable bits (Brown-out Reset enabled in hardware only (SBOREN is disabled))
-  CONFIG  BORV = 3              ; Brown-out Reset Voltage bits (Minimum setting 2.05V)
-  CONFIG  VREGEN = OFF          ; USB Voltage Regulator Enable bit (USB voltage regulator disabled)
+CONFIG  PWRT = OFF            ; Power-up Timer Enable bit
+CONFIG  BOR = ON              ; Brown-out Reset Enable bits
+CONFIG  BORV = 3              ; Brown-out Reset Voltage bits
+CONFIG  VREGEN = OFF          ; USB Voltage Regulator Enable bit
 
 ; CONFIG2H
-  CONFIG  WDT = OFF             ; Watchdog Timer Enable bit (WDT disabled (control is placed on the SWDTEN bit))
-  CONFIG  WDTPS = 32768         ; Watchdog Timer Postscale Select bits (1:32768)
+CONFIG  WDT = OFF             ; Watchdog Timer Enable bit
+CONFIG  WDTPS = 32768         ; Watchdog Timer Postscale Select bits
 
 ; CONFIG3H
-  CONFIG  CCP2MX = ON           ; CCP2 MUX bit (CCP2 input/output is multiplexed with RC1)
-  CONFIG  PBADEN = ON           ; PORTB A/D Enable bit (PORTB<4:0> pins are configured as analog input channels on Reset)
-  CONFIG  LPT1OSC = OFF         ; Low-Power Timer 1 Oscillator Enable bit (Timer1 configured for higher power operation)
-  CONFIG  MCLRE = OFF            ; MCLR Pin Enable bit (MCLR pin enabled; RE3 input pin disabled)
+CONFIG  CCP2MX = ON           ; CCP2 MUX bit
+CONFIG  PBADEN = ON           ; PORTB A/D Enable bit
+CONFIG  LPT1OSC = OFF         ; Low-Power Timer 1 Oscillator Enable bit
+CONFIG  MCLRE = OFF           ; MCLR Pin Enable bit
 
 ; CONFIG4L
-  CONFIG  STVREN = ON           ; Stack Full/Underflow Reset Enable bit (Stack full/underflow will cause Reset)
-  CONFIG  LVP = OFF              ; Single-Supply ICSP Enable bit (Single-Supply ICSP enabled)
-  CONFIG  ICPRT = OFF           ; Dedicated In-Circuit Debug/Programming Port (ICPORT) Enable bit (ICPORT disabled)
-  CONFIG  XINST = OFF           ; Extended Instruction Set Enable bit (Instruction set extension and Indexed Addressing mode disabled (Legacy mode))
+CONFIG  STVREN = ON           ; Stack Full/Underflow Reset Enable bit
+CONFIG  LVP = OFF             ; Single-Supply ICSP Enable bit
+CONFIG  ICPRT = OFF           ; Dedicated In-Circuit Debug/Programming Port bit
+CONFIG  XINST = OFF           ; Extended Instruction Set Enable bit
 
 ; CONFIG5L
-  CONFIG  CP0 = OFF             ; Code Protection bit (Block 0 (000800-001FFFh) is not code-protected)
-  CONFIG  CP1 = OFF             ; Code Protection bit (Block 1 (002000-003FFFh) is not code-protected)
-  CONFIG  CP2 = OFF             ; Code Protection bit (Block 2 (004000-005FFFh) is not code-protected)
-  CONFIG  CP3 = OFF             ; Code Protection bit (Block 3 (006000-007FFFh) is not code-protected)
+CONFIG  CP0 = OFF             ; Code Protection bit Block 0
+CONFIG  CP1 = OFF             ; Code Protection bit Block 1
+CONFIG  CP2 = OFF             ; Code Protection bit Block 2
+CONFIG  CP3 = OFF             ; Code Protection bit Block 3
 
 ; CONFIG5H
-  CONFIG  CPB = OFF             ; Boot Block Code Protection bit (Boot block (000000-0007FFh) is not code-protected)
-  CONFIG  CPD = OFF             ; Data EEPROM Code Protection bit (Data EEPROM is not code-protected)
+CONFIG  CPB = OFF             ; Boot Block Code Protection bit
+CONFIG  CPD = OFF             ; Data EEPROM Code Protection bit
 
 ; CONFIG6L
-  CONFIG  WRT0 = OFF            ; Write Protection bit (Block 0 (000800-001FFFh) is not write-protected)
-  CONFIG  WRT1 = OFF            ; Write Protection bit (Block 1 (002000-003FFFh) is not write-protected)
-  CONFIG  WRT2 = OFF            ; Write Protection bit (Block 2 (004000-005FFFh) is not write-protected)
-  CONFIG  WRT3 = OFF            ; Write Protection bit (Block 3 (006000-007FFFh) is not write-protected)
+CONFIG  WRT0 = OFF            ; Write Protection bit Block 0
+CONFIG  WRT1 = OFF            ; Write Protection bit Block 1
+CONFIG  WRT2 = OFF            ; Write Protection bit Block 2
+CONFIG  WRT3 = OFF            ; Write Protection bit Block 3
 
 ; CONFIG6H
-  CONFIG  WRTC = OFF            ; Configuration Register Write Protection bit (Configuration registers (300000-3000FFh) are not write-protected)
-  CONFIG  WRTB = OFF            ; Boot Block Write Protection bit (Boot block (000000-0007FFh) is not write-protected)
-  CONFIG  WRTD = OFF            ; Data EEPROM Write Protection bit (Data EEPROM is not write-protected)
+CONFIG  WRTC = OFF            ; Configuration Register Write Protection bit
+CONFIG  WRTB = OFF            ; Boot Block Write Protection bit
+CONFIG  WRTD = OFF            ; Data EEPROM Write Protection bit
 
 ; CONFIG7L
-  CONFIG  EBTR0 = OFF           ; Table Read Protection bit (Block 0 (000800-001FFFh) is not protected from table reads executed in other blocks)
-  CONFIG  EBTR1 = OFF           ; Table Read Protection bit (Block 1 (002000-003FFFh) is not protected from table reads executed in other blocks)
-  CONFIG  EBTR2 = OFF           ; Table Read Protection bit (Block 2 (004000-005FFFh) is not protected from table reads executed in other blocks)
-  CONFIG  EBTR3 = OFF           ; Table Read Protection bit (Block 3 (006000-007FFFh) is not protected from table reads executed in other blocks)
+CONFIG  EBTR0 = OFF           ; Table Read Protection bit Block 0
+CONFIG  EBTR1 = OFF           ; Table Read Protection bit Block 1
+CONFIG  EBTR2 = OFF           ; Table Read Protection bit Block 2
+CONFIG  EBTR3 = OFF           ; Table Read Protection bit Block 3
 
 ; CONFIG7H
-  CONFIG  EBTRB = OFF           ; Boot Block Table Read Protection bit (Boot block (000000-0007FFh) is not protected from table reads executed in other blocks)
+CONFIG  EBTRB = OFF           ; Boot Block Table Read Protection bit
 
-// config statements should precede project file includes.
+;------------------------------------------------------------------------------
+; INCLUDES
+;------------------------------------------------------------------------------
 #include <xc.inc>
 
-DISP_0 EQU 7Eh
-DISP_1 EQU 0Ch
-DISP_2 EQU B6h
-DISP_3 EQU 9Eh
-DISP_4 EQU CCh
-DISP_5 EQU DAh
-DISP_6 EQU FAh
-DISP_7 EQU 8Eh
-DISP_8 EQU FEh
-DISP_9 EQU DEh
+;------------------------------------------------------------------------------
+; CONSTANTS
+;------------------------------------------------------------------------------
+; 7-Segment Display patterns (check your actual hardware connection)
+DISP_0     EQU     07Eh
+DISP_1     EQU     00Ch
+DISP_2     EQU     0B6h
+DISP_3     EQU     09Eh
+DISP_4     EQU     0CCh
+DISP_5     EQU     0DAh
+DISP_6     EQU     0FAh
+DISP_7     EQU     08Eh
+DISP_8     EQU     0FEh
+DISP_9     EQU     0DEh
+
+; Display control registers (change to TRISB/LATB for real circuit)
+TRIS_DISP  EQU     TRISA
+LAT_DISP   EQU     LATA
+
+;------------------------------------------------------------------------------
+; VARIABLES
+;------------------------------------------------------------------------------
+PSECT udata_acs
+counter_1: DS  1      ; 1 byte for counter_1
+counter_2: DS  1      ; 1 byte for counter_2
+counter_3: DS  1      ; 1 byte for counter_3
+
+;------------------------------------------------------------------------------
+; RESET VECTOR
+;------------------------------------------------------------------------------
+PSECT resetVec, class=CODE, reloc=2, abs
+ORG     0000h
+    goto    MAIN
+
+;------------------------------------------------------------------------------
+; MAIN PROGRAM
+;------------------------------------------------------------------------------
+PSECT code, class=CODE, reloc=2
+
+MAIN:
+    call    SET_UP_PIC
+    
+LOOP:
+    ; Show 0 in display
+    banksel LAT_DISP
+    movlw   DISP_0
+    movwf   LAT_DISP, 0    ; Access bank
+    call    DELAY
+    
+    ; Show 1 in display
+    banksel LAT_DISP
+    movlw   DISP_1
+    movwf   LAT_DISP, 0    ; Access bank
+    call    DELAY
+    
+    ; Show 2 in display
+    banksel LAT_DISP
+    movlw   DISP_2
+    movwf   LAT_DISP, 0    ; Access bank
+    call    DELAY
+    
+    ; Show 3 in display
+    banksel LAT_DISP
+    movlw   DISP_3
+    movwf   LAT_DISP, 0    ; Access bank
+    call    DELAY
+    
+    ; Show 4 in display
+    banksel LAT_DISP
+    movlw   DISP_4
+    movwf   LAT_DISP, 0    ; Access bank
+    call    DELAY
+    
+    ; Show 5 in display
+    banksel LAT_DISP
+    movlw   DISP_5
+    movwf   LAT_DISP, 0    ; Access bank
+    call    DELAY
+    
+    ; Show 6 in display
+    banksel LAT_DISP
+    movlw   DISP_6
+    movwf   LAT_DISP, 0    ; Access bank
+    call    DELAY
+    
+    ; Show 7 in display
+    banksel LAT_DISP
+    movlw   DISP_7
+    movwf   LAT_DISP, 0    ; Access bank
+    call    DELAY
+    
+    ; Show 8 in display
+    banksel LAT_DISP
+    movlw   DISP_8
+    movwf   LAT_DISP, 0    ; Access bank
+    call    DELAY
+    
+    ; Show 9 in display
+    banksel LAT_DISP
+    movlw   DISP_9
+    movwf   LAT_DISP, 0    ; Access bank
+    call    DELAY
+    
+    goto    LOOP
+
+;------------------------------------------------------------------------------
+; INITIALIZATION SUBROUTINE
+;------------------------------------------------------------------------------
+SET_UP_PIC:
+    banksel TRIS_DISP
+    movlw   01h            ; Bits [7:1] are outputs, bit 0 is input
+    movwf   TRIS_DISP, 0   ; Access bank
+    return
+
+;------------------------------------------------------------------------------
+; DELAY SUBROUTINE
+;------------------------------------------------------------------------------
+DELAY:
+    movlw   0FFh
+    movwf   counter_1, 0   ; Access bank
+    
+DELAY_LOOP_1:
+    movlw   0FFh
+    movwf   counter_2, 0   ; Access bank
+    
+DELAY_LOOP_2:
+    movlw   012h
+    movwf   counter_3, 0   ; Access bank
+    
+DELAY_LOOP_3:
+    decfsz  counter_3, 1, 0   ; Access bank, result in WREG
+    goto    DELAY_LOOP_3
+    
+    decfsz  counter_2, 1, 0   ; Access bank, result in WREG
+    goto    DELAY_LOOP_2
+    
+    decfsz  counter_1, 1, 0   ; Access bank, result in WREG
+    goto    DELAY_LOOP_1
+    
+    return
+
+;------------------------------------------------------------------------------
+; END OF PROGRAM
+;------------------------------------------------------------------------------
+END
